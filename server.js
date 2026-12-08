@@ -38,7 +38,7 @@ app.use(
 app.use(helmet());
 
 const allowedOrigins = [
-  "http://localhost:5173",
+  "https://ebruzereneks-lgtm.github.io", "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:5175",
   "http://127.0.0.1:5173",
@@ -231,3 +231,4 @@ async function gracefulShutdown(signal) {
 
 process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 process.on("SIGINT", () => gracefulShutdown("SIGINT"));
+
