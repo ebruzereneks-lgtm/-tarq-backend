@@ -20,6 +20,7 @@ const personalizedDecisionRoutes = require("./routes/personalizedDecision");
 const dataSourceRoutes = require("./routes/dataSources");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 
 // Structured HTTP request and response logging.
@@ -231,4 +232,5 @@ async function gracefulShutdown(signal) {
 
 process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 process.on("SIGINT", () => gracefulShutdown("SIGINT"));
+
 
