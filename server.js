@@ -1,4 +1,4 @@
-﻿require("./instrument");
+require("./instrument");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -27,6 +27,20 @@ const PORT = process.env.PORT || 3000;
 app.use(
   pinoHttp({
     logger,
+    serializers: {
+      req(req) {
+        return {
+          id: req.id,
+          method: req.method,
+          path: (req.url || "").split("?")[0]
+        };
+      },
+      res(res) {
+        return {
+          statusCode: res.statusCode
+        };
+      }
+    },
     autoLogging: {
       ignore(req) {
         return req.url === "/health";
